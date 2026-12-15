@@ -14,7 +14,7 @@ const MemoizedTicker = memo(() => (
     <div className="flex animate-marquee whitespace-nowrap will-change-transform">
       {[...Array(8)].map((_, i) => (
         <span key={i} className="mx-16 text-[9px] font-black uppercase tracking-[0.4em] text-bet-primary drop-shadow-[0_0_8px_#22d3ee]">
-          🔥 KALYAN BAZAR: 143-8 FIX • DHAMAKA: PUNTER_RAJ WON ₹8.5L • WITHDRAWAL SPEED: 30S • MADE BY @PAIDGUY • 
+          🔥 TO4KABET • ИГРЫ И РАЗВЛЕЧЕНИЯ • БЫСТРЫЙ ДОСТУП • 
         </span>
       ))}
     </div>
@@ -54,7 +54,7 @@ const WalletWidget = () => {
                         <div className="p-6 lg:p-8 border-b border-white/10 flex justify-between items-center bg-black/40">
                             <div>
                                 <h2 className="text-2xl font-black text-white italic uppercase leading-none bazar-font tracking-widest">Instant <span className="text-bet-primary">Cash</span></h2>
-                                <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest mt-1">Authorized Gateway @paidguy</p>
+                                <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest mt-1">Демо-режим</p>
                             </div>
                             <button onClick={() => setShowDeposit(false)} className="w-8 h-8 bg-white/5 rounded-full text-white text-lg flex items-center justify-center hover:bg-bet-danger transition-colors">✕</button>
                         </div>
@@ -103,7 +103,7 @@ const SidebarItem = memo(({ item, active, onClick }: { item: any, active: boolea
       className={`flex items-center gap-3 px-3 py-2 rounded-lg font-bold text-[10px] transition-all group mb-0.5 ${active ? 'bg-bet-primary text-bet-950 shadow-lg cyan-glow' : 'text-slate-500 hover:bg-white/5 hover:text-white'}`}
     >
       <span className="text-base group-hover:scale-110 transition-transform w-5 text-center">{item.icon}</span>
-      <span className="uppercase tracking-widest leading-none mt-0.5">{item.label}</span>
+      <span className="uppercase tracking-widest leading-none mt-0.5">{t(item.label)}</span>
     </Link>
 ));
 
@@ -181,12 +181,12 @@ const MemoizedSidebar = memo(({ open, setOpen, location }: { open: boolean, setO
                 <div className="p-4 border-t border-white/5 bg-bet-950/50 shrink-0">
                     <div className="bg-bet-900 rounded-xl p-3 border border-white/5 mb-3 flex items-center justify-between">
                         <div className="overflow-hidden">
-                            <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-0.5">Developer</p>
-                            <p className="text-[10px] text-bet-primary font-black uppercase leading-none truncate">@paidguy</p>
+                            <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-0.5">TO4KABET</p>
+                            <p className="text-[10px] text-bet-primary font-black uppercase leading-none truncate">Игровая платформа</p>
                         </div>
                         <div className="w-2 h-2 rounded-full bg-bet-success animate-pulse shadow-[0_0_10px_#22c55e] shrink-0 ml-2"></div>
                     </div>
-                    <button onClick={() => engine.resetBalance()} className="w-full py-2.5 bg-bet-800 rounded-xl text-[9px] font-black uppercase text-slate-500 hover:bg-bet-danger hover:text-white transition-all border border-white/5">Destroy Session</button>
+                    <button onClick={() => engine.resetBalance()} className="w-full py-2.5 bg-bet-800 rounded-xl text-[9px] font-black uppercase text-slate-500 hover:bg-bet-danger hover:text-white transition-all border border-white/5">Сбросить сессию</button>
                 </div>
             </aside>
             {open && (
@@ -202,6 +202,12 @@ const MemoizedLiveFeed = memo(() => <LiveFeed />);
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showIntel, setShowIntel] = useState(false);
+  const [settingsVersion, setSettingsVersion] = useState(0);
+  useEffect(() => {
+    const refreshSettings = () => setSettingsVersion(v => v + 1);
+    window.addEventListener('to4kabet-settings-change', refreshSettings);
+    return () => window.removeEventListener('to4kabet-settings-change', refreshSettings);
+  }, []);
   const location = useLocation();
   const isLobby = location.pathname === '/';
 
@@ -211,7 +217,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       <MarketingOverlay />
       
       <div className="flex flex-1 overflow-hidden relative">
-        <MemoizedSidebar open={sidebarOpen} setOpen={setSidebarOpen} location={location} />
+        <MemoizedSidebar key={settingsVersion} open={sidebarOpen} setOpen={setSidebarOpen} location={location} />
 
         <div className="flex-1 flex flex-col min-w-0 bg-bet-950 relative h-full">
            <header className="h-14 lg:h-16 bg-bet-950/95 backdrop-blur-3xl border-b border-white/5 flex items-center justify-between px-3 lg:px-8 shrink-0 sticky top-0 z-[50]">
@@ -227,10 +233,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
               <div className="flex items-center gap-2 lg:gap-4">
                  <div className="flex items-center gap-1.5">
-                   <select aria-label="Currency" value={getCurrency()} onChange={e => setRegionalSetting('currency', e.target.value)} className="bg-bet-900 border border-white/10 rounded-lg text-[10px] font-black text-bet-primary px-2 py-2 max-w-[76px]">
+                   <select aria-label="Валюта" title="Валюта" value={getCurrency()} onChange={e => setRegionalSetting('currency', e.target.value)} className="bg-bet-900 border border-white/10 rounded-lg text-[10px] font-black text-bet-primary px-2 py-2 max-w-[76px]">
                      {CURRENCIES.map(c => <option key={c.code} value={c.code}>{c.code}</option>)}
                    </select>
-                   <select aria-label="Language" value={getLanguage()} onChange={e => setRegionalSetting('language', e.target.value)} className="bg-bet-900 border border-white/10 rounded-lg text-[10px] font-black text-white px-2 py-2 max-w-[92px]">
+                   <select aria-label="Язык" title="Язык" value={getLanguage()} onChange={e => setRegionalSetting('language', e.target.value)} className="bg-bet-900 border border-white/10 rounded-lg text-[10px] font-black text-white px-2 py-2 max-w-[92px]">
                      {LANGUAGES.map(l => <option key={l.code} value={l.code}>{l.label}</option>)}
                    </select>
                  </div>

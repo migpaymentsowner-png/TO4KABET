@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Layout } from '../components/Layout';
 import { Link } from 'react-router-dom';
 import { audio } from '../services/audio';
+import { t } from '../regionalSettings';
 
 const GameCard = ({ title, to, icon, players, color, desc }: any) => (
   <Link 
@@ -12,21 +13,21 @@ const GameCard = ({ title, to, icon, players, color, desc }: any) => (
     <div className={`absolute -top-12 -right-12 w-40 h-40 bg-gradient-to-br ${color} opacity-[0.03] group-hover:opacity-15 transition-opacity blur-[50px]`}></div>
     <div className="text-5xl lg:text-5xl mb-6 group-hover:scale-110 transition-transform drop-shadow-[0_0_20px_rgba(34,211,238,0.2)]">{icon}</div>
     <div className="flex-1">
-      <div className="text-xl font-black uppercase text-white mb-2 tracking-tighter italic group-hover:text-bet-primary transition-colors bazar-font leading-none">{title}</div>
-      <div className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mb-4 opacity-80 leading-relaxed">{desc}</div>
+      <div className="text-xl font-black uppercase text-white mb-2 tracking-tighter italic group-hover:text-bet-primary transition-colors bazar-font leading-none">{t(title)}</div>
+      <div className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mb-4 opacity-80 leading-relaxed">{t(desc)}</div>
     </div>
     <div className="flex items-center gap-2 mt-auto">
        <div className="w-2 h-2 rounded-full bg-bet-success animate-pulse shadow-[0_0_10px_#22c55e]"></div>
-       <div className="text-bet-success text-[9px] font-black uppercase tracking-widest">{players} Punters</div>
+       <div className="text-bet-success text-[9px] font-black uppercase tracking-widest">{players} {t("игроков")}</div>
     </div>
   </Link>
 );
 
 export default function Lobby() {
   const [marketData, setMarketData] = useState([
-    { name: 'KALYAN OPEN', result: '143-8', type: 'FIXED', color: 'text-bet-primary' },
-    { name: 'MILAN DAY', result: '422-8', type: 'LIVE', color: 'text-bet-success' },
-    { name: 'MAIN BAZAR', result: '789-4', type: 'OFFICE', color: 'text-bet-accent' },
+    { name: 'ОТКРЫТИЕ РЫНКА', result: '143-8', type: 'ЗАФИКСИРОВАНО', color: 'text-bet-primary' },
+    { name: 'ДНЕВНОЙ РЫНОК', result: '422-8', type: 'В ЭФИРЕ', color: 'text-bet-success' },
+    { name: 'ГЛАВНЫЙ РЫНОК', result: '789-4', type: 'ОФИС', color: 'text-bet-accent' },
   ]);
 
   // Simulate live updates for market data
@@ -63,17 +64,17 @@ export default function Lobby() {
            <div className="relative z-10 space-y-6">
               <div className="inline-flex items-center gap-3 bg-white/5 px-4 py-2 rounded-full border border-white/10 backdrop-blur-xl">
                  <span className="w-1.5 h-1.5 bg-bet-primary rounded-full animate-pulse"></span>
-                 <span className="text-[8px] lg:text-[9px] font-black uppercase tracking-[0.2em] text-bet-primary">DEVELOPED BY @PAIDGUY</span>
+                 <span className="text-[8px] lg:text-[9px] font-black uppercase tracking-[0.2em] text-bet-primary">{t("Добро пожаловать в TO4KABET")}</span>
               </div>
               <h1 className="text-5xl lg:text-6xl font-black text-white italic -skew-x-12 uppercase leading-[0.9] tracking-tighter bazar-font drop-shadow-3xl">
-                 BHAARI <br/> <span className="gold-text">PROFIT</span>
+                 {t("ИГРАЙ") } <br/> <span className="gold-text">{t("С УДОВОЛЬСТВИЕМ")}</span>
               </h1>
               <p className="text-sm lg:text-base font-bold text-slate-400 uppercase tracking-[0.1em] max-w-2xl leading-relaxed opacity-90">
-                 Final Edition Satta Engine with Provably Fair Baccarat, Matka, and high-speed Aviator.
+                 {t("Игровая платформа с демо-режимом: баккара, матка и быстрые игры.")}
               </p>
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                 <Link to="/matka" className="bg-bet-primary text-bet-950 px-8 py-4 rounded-xl font-black uppercase text-sm tracking-[0.2em] shadow-xl hover:scale-105 transition-all bazar-font cyan-glow text-center">Kalyan Matka</Link>
-                 <Link to="/crash" className="bg-white/10 text-white px-8 py-4 rounded-xl font-black uppercase text-sm tracking-[0.2em] border border-white/10 hover:bg-white/20 transition-all bazar-font text-center">Aviator</Link>
+                 <Link to="/matka" className="bg-bet-primary text-bet-950 px-8 py-4 rounded-xl font-black uppercase text-sm tracking-[0.2em] shadow-xl hover:scale-105 transition-all bazar-font cyan-glow text-center">{t("Матка")}</Link>
+                 <Link to="/crash" className="bg-white/10 text-white px-8 py-4 rounded-xl font-black uppercase text-sm tracking-[0.2em] border border-white/10 hover:bg-white/20 transition-all bazar-font text-center">{t("Авиатор")}</Link>
               </div>
            </div>
         </section>
@@ -98,27 +99,26 @@ export default function Lobby() {
         {/* All Games Grid */}
         <section className="space-y-6">
            <div className="flex items-center justify-between px-2">
-              <h2 className="text-3xl lg:text-4xl font-black text-white italic -skew-x-6 uppercase tracking-tighter bazar-font leading-none">Global <span className="text-bet-primary">Bazar</span></h2>
+              <h2 className="text-3xl lg:text-4xl font-black text-white italic -skew-x-6 uppercase tracking-tighter bazar-font leading-none">{t("Все игры")}</h2>
               <div className="hidden sm:block h-px flex-1 bg-white/5 mx-10"></div>
            </div>
            
            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              <GameCard title="Kalyan Matka" to="/matka" icon="🏺" players="94k" color="from-bet-success to-transparent" desc="Direct Panna & Ank Fix" />
-              <GameCard title="Aviator" to="/crash" icon="🚀" players="158k" color="from-bet-danger to-transparent" desc="High-Speed Multiplier Flight" />
-              <GameCard title="Baccarat" to="/baccarat" icon="🤵" players="42k" color="from-bet-primary to-transparent" desc="Elite Banker vs Player" />
-              <GameCard title="Keno" to="/keno" icon="🔢" players="31k" color="from-bet-secondary to-transparent" desc="40-Ball High Odds Draw" />
-              <GameCard title="Teen Patti" to="/teenpatti" icon="🃏" players="68k" color="from-bet-accent to-transparent" desc="Classic 3-Card Legend" />
-              <GameCard title="Slots" to="/slots" icon="🎰" players="55k" color="from-bet-success to-transparent" desc="Diamond 777 Reels" />
-              <GameCard title="Wheel" to="/wheel" icon="🎡" players="29k" color="from-bet-primary to-transparent" desc="Big Multiplier Spin" />
-              <GameCard title="Mines" to="/mines" icon="🧨" players="34k" color="from-bet-danger to-transparent" desc="Strategic Mines Grid" />
+              <GameCard title="Матка" to="/matka" icon="🏺" players="94k" color="from-bet-success to-transparent" desc="Прямые ставки и результаты" />
+              <GameCard title="Авиатор" to="/crash" icon="🚀" players="158k" color="from-bet-danger to-transparent" desc="Игра с растущим множителем" />
+              <GameCard title="Баккара" to="/baccarat" icon="🤵" players="42k" color="from-bet-primary to-transparent" desc="Банкир против игрока" />
+              <GameCard title="Кено" to="/keno" icon="🔢" players="31k" color="from-bet-secondary to-transparent" desc="Розыгрыш чисел" />
+              <GameCard title="Тин-патти" to="/teenpatti" icon="🃏" players="68k" color="from-bet-accent to-transparent" desc="Карточная игра на троих" />
+              <GameCard title="Слоты" to="/slots" icon="🎰" players="55k" color="from-bet-success to-transparent" desc="Игровые барабаны 777" />
+              <GameCard title="Колесо" to="/wheel" icon="🎡" players="29k" color="from-bet-primary to-transparent" desc="Колесо множителей" />
+              <GameCard title="Мины" to="/mines" icon="🧨" players="34k" color="from-bet-danger to-transparent" desc="Игра с поиском безопасных клеток" />
            </div>
         </section>
 
         {/* Final Branding Footer */}
         <footer className="pt-10 border-t border-white/5 text-center">
-            <div className="text-[10px] font-black text-slate-700 uppercase tracking-[0.6em] mb-4">Masterfully Crafted By</div>
-            <div className="text-3xl lg:text-4xl font-black text-white italic -skew-x-12 uppercase bazar-font drop-shadow-2xl">@PAID<span className="text-bet-primary">GUY</span></div>
-            <div className="text-[9px] text-slate-800 font-bold uppercase tracking-widest mt-6">TO4KABET Pro v8.0 Final Build • Hyper-Silk Logic Engine</div>
+            <div className="text-3xl lg:text-4xl font-black text-white italic -skew-x-12 uppercase bazar-font drop-shadow-2xl">TO4KA<span className="text-bet-primary">BET</span></div>
+            <div className="text-[9px] text-slate-500 font-bold uppercase tracking-widest mt-6">{t("Демонстрационная версия")}</div>
         </footer>
       </div>
     </Layout>

@@ -377,7 +377,7 @@ export default function Crash() {
                  <div className="w-px h-12 bg-white/5"></div>
                  <div>
                     <div className="text-[9px] font-black text-slate-600 uppercase mb-1">Engine Node</div>
-                    <div className="text-xl lg:text-3xl font-black text-bet-primary uppercase italic">@paidguy</div>
+                    <div className="text-xl lg:text-3xl font-black text-bet-primary uppercase italic">TO4KABET</div>
                  </div>
               </div>
            </div>

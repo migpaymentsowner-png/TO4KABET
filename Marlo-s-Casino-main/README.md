@@ -175,7 +175,7 @@ npm run build
 
 ## Credits & Attribution
 
-- Original project direction and in-app attribution: **@paidguy**
+- Original project direction and in-app attribution: **TO4KABET**
 - Branding references in source include **TO4KABET** and related labels
 - Contributors: https://github.com/Paidguy/casino/graphs/contributors
 

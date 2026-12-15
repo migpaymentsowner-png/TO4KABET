@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   // Base path must match the repository name (or sub-path) for GitHub Pages
-  base: '/', 
+  base: '/casino/', 
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
